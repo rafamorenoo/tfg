@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { Client } from '@stomp/stompjs'
-import SockJS from 'sockjs-client'
 
-const API_WS = import.meta.env.VITE_API_URL?.replace('/api','') || 'http://localhost:8080'
+const API_WS = (import.meta.env.VITE_API_URL?.replace('/api','') || 'http://localhost:8080')
+  .replace('https://', 'wss://')
+  .replace('http://', 'ws://')
 
 export default function Chat() {
   const [messages, setMessages] = useState([])
@@ -15,19 +16,19 @@ export default function Chat() {
 
   useEffect(() => {
     const client = new Client({
-      webSocketFactory: () => new SockJS(`${API_WS}/ws`),
+      brokerURL: `${API_WS}/ws/websocket`,
       onConnect: () => {
         setConnected(true)
         client.subscribe(`/topic/chat/${room}`, msg => {
-          const body = JSON.parse(msg.body)
-          setMessages(prev => [...prev, body])
+          setMessages(prev => [...prev, JSON.parse(msg.body)])
         })
         client.publish({
           destination: `/app/chat/${room}/join`,
           body: JSON.stringify({ senderName: user.name, senderEmail: user.email, type: 'JOIN' })
         })
       },
-      onDisconnect: () => setConnected(false)
+      onDisconnect: () => setConnected(false),
+      onStompError: (frame) => console.error('STOMP error', frame)
     })
     client.activate()
     clientRef.current = client
@@ -54,13 +55,14 @@ export default function Chat() {
 
   const handleKey = e => { if (e.key === 'Enter') sendMessage() }
 
+  const scoreColor = connected ? '#065f46' : '#991b1b'
+  const scoreBg = connected ? '#d1fae5' : '#fee2e2'
+
   return (
     <div style={{maxWidth:640, margin:'40px auto', padding:24}}>
       <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16}}>
         <h2 style={{margin:0}}>Chat en tiempo real</h2>
-        <span style={{fontSize:12, padding:'4px 10px', borderRadius:12,
-          background: connected ? '#d1fae5' : '#fee2e2',
-          color: connected ? '#065f46' : '#991b1b'}}>
+        <span style={{fontSize:12, padding:'4px 10px', borderRadius:12, background:scoreBg, color:scoreColor}}>
           {connected ? '● Conectado' : '○ Desconectado'}
         </span>
       </div>
@@ -74,8 +76,8 @@ export default function Chat() {
           <p style={{color:'#9ca3af', textAlign:'center', marginTop:80}}>No hay mensajes aún</p>
         )}
         {messages.map((m, i) => (
-          <div key={i} style={{marginBottom:12,
-            display:'flex', flexDirection: m.senderEmail === user.email ? 'row-reverse' : 'row', gap:8}}>
+          <div key={i} style={{marginBottom:12, display:'flex',
+            flexDirection: m.senderEmail === user.email ? 'row-reverse' : 'row', gap:8}}>
             {m.type === 'JOIN' ? (
               <div style={{width:'100%', textAlign:'center', fontSize:12, color:'#9ca3af', fontStyle:'italic'}}>
                 {m.content}
