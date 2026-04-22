@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react'
-import axios from 'axios'
+import { suggestMatches } from '../services/api'
 
 export default function Matches() {
   const [userId, setUserId] = useState('1')
   const [matches, setMatches] = useState([])
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const fetchMatches = async () => {
     setLoading(true)
+    setError('')
     try {
-      const res = await axios.get(`http://localhost:8080/api/matches/suggest/${userId}`)
+      const res = await suggestMatches(userId)
       setMatches(res.data)
     } catch(e) {
-      console.error(e)
+      setError('Error conectando con el backend: ' + (e.message || ''))
     }
     setLoading(false)
   }
@@ -35,6 +37,7 @@ export default function Matches() {
           {loading ? 'Buscando...' : 'Buscar matches'}
         </button>
       </div>
+      {error && <p style={{color:'red'}}>{error}</p>}
       {matches.map((m, i) => (
         <div key={m.userId} style={{border:'1px solid #e5e7eb', borderRadius:8, padding:16, marginBottom:12, display:'flex', justifyContent:'space-between', alignItems:'flex-start'}}>
           <div>
@@ -50,7 +53,7 @@ export default function Matches() {
           </div>
         </div>
       ))}
-      {matches.length === 0 && !loading && (
+      {matches.length === 0 && !loading && !error && (
         <p style={{color:'#9ca3af'}}>No hay matches disponibles para este usuario.</p>
       )}
     </div>
