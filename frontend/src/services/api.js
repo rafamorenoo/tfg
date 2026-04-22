@@ -1,18 +1,15 @@
 import axios from 'axios'
 
-const api = axios.create({
-  baseURL: 'http://localhost:8080/api',
-  headers: { 'Content-Type': 'application/json' }
-})
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/api'
 
-api.interceptors.request.use(config => {
-  const token = localStorage.getItem('token')
-  if (token) config.headers.Authorization = `Bearer ${token}`
-  return config
+const api = axios.create({
+  baseURL: BASE_URL,
+  headers: { 'Content-Type': 'application/json' }
 })
 
 export const registerUser = (data) => api.post('/users/register', data)
 export const getUsers = () => api.get('/users')
 export const getUserById = (id) => api.get(`/users/${id}`)
+export const suggestMatches = (userId) => api.get(`/matches/suggest/${userId}`)
 
 export default api
