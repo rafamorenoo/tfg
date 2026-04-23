@@ -1,0 +1,43 @@
+{
+  "info": {
+    "name": "SkillSwap API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/auth/register",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"name\":\"Test\",\"email\":\"test@test.com\",\"password\":\"1234\",\"bio\":\"Tester\",\"location\":\"Madrid\"}"}
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/auth/login",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"email\":\"rafa@skillswap.com\",\"password\":\"1234\"}"}
+      }
+    },
+    {
+      "name": "Users - Get All",
+      "request": {"method": "GET", "url": "http://localhost:8080/api/users"}
+    },
+    {
+      "name": "Skills - Create",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/skills",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"name\":\"Python\",\"category\":\"Programación\",\"description\":\"Lenguaje de scripting\"}"}
+      }
+    },
+    {
+      "name": "Matches - Suggest",
+      "request": {"method": "GET", "url": "http://localhost:8080/api/matches/suggest/1"}
+    }
+  ]
+}
