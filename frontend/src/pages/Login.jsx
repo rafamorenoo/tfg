@@ -15,8 +15,15 @@ export default function Login() {
     e.preventDefault()
     try {
       const res = await axios.post(`${API}/auth/login`, form)
-      localStorage.setItem('token', res.data.token)
-      localStorage.setItem('user', JSON.stringify({ email: res.data.email, name: res.data.name }))
+      const token = res.data.token
+      localStorage.setItem('token', token)
+      const usersRes = await axios.get(`${API}/users`)
+      const user = usersRes.data.find(u => u.email === form.email)
+      localStorage.setItem('user', JSON.stringify({
+        id: user.id,
+        email: user.email,
+        name: user.name
+      }))
       navigate('/matches')
     } catch {
       setError('Email o contraseña incorrectos')
