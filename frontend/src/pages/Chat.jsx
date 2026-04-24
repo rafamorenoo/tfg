@@ -16,6 +16,8 @@ export default function Chat() {
   const [privateInput, setPrivateInput] = useState('')
   const clientRef = useRef(null)
   const bottomRef = useRef(null)
+  const pollingRef = useRef(null)
+  const selectedUserRef = useRef(null)
   const user = JSON.parse(localStorage.getItem('user') || '{"name":"Anónimo","email":"","id":1}')
 
   useEffect(() => {
@@ -38,7 +40,18 @@ export default function Chat() {
     })
     client.activate()
     clientRef.current = client
-    return () => client.deactivate()
+
+    pollingRef.current = setInterval(() => {
+      if (selectedUserRef.current) {
+        axios.get(`${API}/messages/conversation/${user.id}/${selectedUserRef.current.id}`)
+          .then(res => setPrivateMessages(res.data))
+      }
+    }, 3000)
+
+    return () => {
+      client.deactivate()
+      clearInterval(pollingRef.current)
+    }
   }, [])
 
   useEffect(() => {
@@ -46,6 +59,7 @@ export default function Chat() {
   }, [globalMessages, privateMessages])
 
   const loadConversation = async (otherUser) => {
+    selectedUserRef.current = otherUser
     setSelectedUser(otherUser)
     setTab('private')
     const res = await axios.get(`${API}/messages/conversation/${user.id}/${otherUser.id}`)
@@ -89,36 +103,26 @@ export default function Chat() {
       </div>
 
       <div style={{display:'flex', gap:4, marginBottom:0}}>
-        <button style={tabStyle('global')} onClick={() => setTab('global')}>
-          🌐 Chat global
-        </button>
-        <button style={tabStyle('private')} onClick={() => setTab('private')}>
-          💬 Mensajes privados
-        </button>
+        <button style={tabStyle('global')} onClick={() => setTab('global')}>🌐 Chat global</button>
+        <button style={tabStyle('private')} onClick={() => setTab('private')}>💬 Mensajes privados</button>
       </div>
 
       <div style={{border:'1px solid #e5e7eb', borderRadius:'0 8px 8px 8px', overflow:'hidden'}}>
         {tab === 'global' && (
           <div style={{padding:16}}>
-            <div style={{height:340, overflowY:'auto', marginBottom:12, background:'#f9fafb',
-              borderRadius:8, padding:12}}>
+            <div style={{height:340, overflowY:'auto', marginBottom:12, background:'#f9fafb', borderRadius:8, padding:12}}>
               {globalMessages.length === 0 && (
-                <p style={{color:'#9ca3af', textAlign:'center', marginTop:60}}>
-                  Sé el primero en escribir...
-                </p>
+                <p style={{color:'#9ca3af', textAlign:'center', marginTop:60}}>Sé el primero en escribir...</p>
               )}
               {globalMessages.map((m, i) => (
                 <div key={i} style={{marginBottom:10, display:'flex',
                   flexDirection: m.senderEmail === user.email ? 'row-reverse' : 'row', gap:8}}>
                   {m.type === 'JOIN' ? (
-                    <div style={{width:'100%', textAlign:'center', fontSize:11,
-                      color:'#9ca3af', fontStyle:'italic'}}>{m.content}</div>
+                    <div style={{width:'100%', textAlign:'center', fontSize:11, color:'#9ca3af', fontStyle:'italic'}}>{m.content}</div>
                   ) : (
                     <div style={{maxWidth:'70%'}}>
                       <div style={{fontSize:11, color:'#9ca3af', marginBottom:2,
-                        textAlign: m.senderEmail === user.email ? 'right' : 'left'}}>
-                        {m.senderName}
-                      </div>
+                        textAlign: m.senderEmail === user.email ? 'right' : 'left'}}>{m.senderName}</div>
                       <div style={{padding:'8px 12px', borderRadius:12, fontSize:14,
                         background: m.senderEmail === user.email ? '#4f46e5' : 'white',
                         color: m.senderEmail === user.email ? 'white' : '#111',
@@ -137,8 +141,7 @@ export default function Chat() {
                 placeholder="Mensaje global..." disabled={!connected}
                 style={{flex:1, padding:10, borderRadius:6, border:'1px solid #e5e7eb'}}/>
               <button onClick={sendGlobal} disabled={!connected}
-                style={{padding:'10px 18px', background:'#4f46e5', color:'white',
-                  border:'none', borderRadius:6, cursor:'pointer'}}>
+                style={{padding:'10px 18px', background:'#4f46e5', color:'white', border:'none', borderRadius:6, cursor:'pointer'}}>
                 Enviar
               </button>
             </div>
@@ -184,6 +187,9 @@ export default function Chat() {
                       {selectedUser.name?.charAt(0).toUpperCase()}
                     </div>
                     {selectedUser.name}
+                    <span style={{fontSize:11, color:'#9ca3af', marginLeft:4, fontWeight:400}}>
+                      · actualiza cada 3s
+                    </span>
                   </div>
                   <div style={{flex:1, overflowY:'auto', padding:'12px 0'}}>
                     {privateMessages.length === 0 && (
@@ -195,10 +201,8 @@ export default function Chat() {
                       const isMine = m.sender?.id === user.id
                       return (
                         <div key={i} style={{display:'flex',
-                          flexDirection: isMine ? 'row-reverse' : 'row',
-                          marginBottom:8, gap:6}}>
-                          <div style={{maxWidth:'70%', padding:'8px 12px', borderRadius:12,
-                            fontSize:13,
+                          flexDirection: isMine ? 'row-reverse' : 'row', marginBottom:8, gap:6}}>
+                          <div style={{maxWidth:'70%', padding:'8px 12px', borderRadius:12, fontSize:13,
                             background: isMine ? '#4f46e5' : 'white',
                             color: isMine ? 'white' : '#111',
                             border: isMine ? 'none' : '1px solid #e5e7eb'}}>
@@ -209,14 +213,11 @@ export default function Chat() {
                     })}
                     <div ref={bottomRef}/>
                   </div>
-                  <div style={{display:'flex', gap:8, paddingTop:8,
-                    borderTop:'1px solid #e5e7eb'}}>
-                    <input value={privateInput}
-                      onChange={e => setPrivateInput(e.target.value)}
+                  <div style={{display:'flex', gap:8, paddingTop:8, borderTop:'1px solid #e5e7eb'}}>
+                    <input value={privateInput} onChange={e => setPrivateInput(e.target.value)}
                       onKeyDown={e => e.key === 'Enter' && sendPrivate()}
                       placeholder={`Mensaje a ${selectedUser.name}...`}
-                      style={{flex:1, padding:8, borderRadius:6, border:'1px solid #e5e7eb',
-                        fontSize:13}}/>
+                      style={{flex:1, padding:8, borderRadius:6, border:'1px solid #e5e7eb', fontSize:13}}/>
                     <button onClick={sendPrivate}
                       style={{padding:'8px 16px', background:'#4f46e5', color:'white',
                         border:'none', borderRadius:6, cursor:'pointer', fontSize:13}}>
