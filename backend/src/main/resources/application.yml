@@ -6,10 +6,14 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
-        format_sql: true
+        format_sql: false
 
 server:
   port: 8080
+
+groq:
+  api:
+    key: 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
