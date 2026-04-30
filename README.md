@@ -6,7 +6,7 @@ A skill-exchange platform with AI-powered matching. Users offer skills they can 
 - **Backend**: Java 21, Spring Boot 3, PostgreSQL, JPA/Hibernate
 - **Frontend**: React 18, Vite, Axios
 - **Mobile**: Flutter
-- **AI**: Claude API (skill matching)
+- **AI**: Groq API (skill matching)
 - **DevOps**: Docker, GitHub Actions, GitHub Codespaces
 
 ## Getting Started
