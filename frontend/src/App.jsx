@@ -4,6 +4,7 @@ import Users from './pages/Users'
 import Matches from './pages/Matches'
 import Login from './pages/Login'
 import Chat from './pages/Chat'
+import Profile from './pages/Profile'
 
 function Nav() {
   const navigate = useNavigate()
@@ -18,11 +19,14 @@ function Nav() {
       <span style={{color:'white', fontWeight:'bold', marginRight:'auto', fontSize:18}}>⚡ SkillSwap</span>
       {user ? (
         <>
-          <Link to="/users" style={{color:'white', textDecoration:'none'}}>Usuarios</Link>
           <Link to="/matches" style={{color:'white', textDecoration:'none'}}>Matches IA</Link>
+          <Link to="/users" style={{color:'white', textDecoration:'none'}}>Usuarios</Link>
           <Link to="/chat" style={{color:'white', textDecoration:'none'}}>Chat</Link>
-          <span style={{color:'#c7d2fe', fontSize:13}}>Hola, {user.name}</span>
-          <button onClick={logout} style={{background:'transparent', border:'1px solid white', color:'white', padding:'4px 12px', borderRadius:4, cursor:'pointer'}}>
+          <Link to="/profile" style={{color:'#c7d2fe', textDecoration:'none', fontSize:13}}>
+            👤 {user.name}
+          </Link>
+          <button onClick={logout} style={{background:'transparent', border:'1px solid white',
+            color:'white', padding:'4px 12px', borderRadius:4, cursor:'pointer'}}>
             Salir
           </button>
         </>
@@ -46,6 +50,7 @@ export default function App() {
         <Route path="/users" element={<Users/>}/>
         <Route path="/matches" element={<Matches/>}/>
         <Route path="/chat" element={<Chat/>}/>
+        <Route path="/profile" element={<Profile/>}/>
       </Routes>
     </BrowserRouter>
   )
