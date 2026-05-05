@@ -13,6 +13,7 @@ export default function Matches() {
   const [loading, setLoading] = useState(true)
   const [decision, setDecision] = useState(null)
   const [connected, setConnected] = useState([])
+  const [matchAlert, setMatchAlert] = useState('')
   const navigate = useNavigate()
   const user = JSON.parse(localStorage.getItem('user') || 'null')
 
@@ -26,9 +27,25 @@ export default function Matches() {
 
   const current = matches[index]
 
-  const handleDecision = (type) => {
+  const handleDecision = async (type) => {
     setDecision(type)
-    if (type === 'like') setConnected(prev => [...prev, current])
+    if (type === 'like') {
+      try {
+        const API = import.meta.env.VITE_API_URL || 'http://localhost:8080/api'
+        const res = await fetch(`${API}/likes/${user.id}/like/${current.userId}`, { method: 'POST' })
+        const data = await res.json()
+        if (data.match) {
+          setConnected(prev => [...prev, {...current, isMatch: true}])
+          setMatchAlert(data.message)
+          setTimeout(() => setMatchAlert(''), 3000)
+        }
+      } catch(e) {
+        setConnected(prev => [...prev, current])
+      }
+    } else {
+      const API = import.meta.env.VITE_API_URL || 'http://localhost:8080/api'
+      fetch(`${API}/likes/${user.id}/pass/${current.userId}`, { method: 'POST' }).catch(() => {})
+    }
     setTimeout(() => { setDecision(null); setIndex(i => i + 1) }, 500)
   }
 
@@ -51,7 +68,9 @@ export default function Matches() {
       <div style={{fontSize:56, marginBottom:16}}>🎉</div>
       <h2 style={{fontSize:22, fontWeight:700, margin:'0 0 8px'}}>¡Has visto todos los matches!</h2>
       <p style={{color:'#6b7280', marginBottom:28, fontSize:14}}>
-        Has conectado con {connected.length} persona{connected.length !== 1 ? 's' : ''}.
+        {connected.length > 0
+          ? `¡Tienes ${connected.length} match${connected.length !== 1 ? 'es' : ''} mutuo${connected.length !== 1 ? 's' : ''}!`
+          : 'Aún no tienes matches mutuos. ¡Sigue explorando!'}
       </p>
       {connected.length > 0 && (
         <div style={{marginBottom:28, textAlign:'left'}}>
@@ -83,6 +102,13 @@ export default function Matches() {
 
   return (
     <div style={{maxWidth:440, margin:'32px auto', padding:'0 16px', textAlign:'center'}}>
+      {matchAlert && (
+        <div style={{background:'linear-gradient(135deg, #4f46e5, #7c3aed)', color:'white',
+          borderRadius:16, padding:'16px 20px', marginBottom:16, textAlign:'center',
+          fontSize:15, fontWeight:600, boxShadow:'0 4px 20px rgba(79,70,229,0.4)'}}>
+          🎉 {matchAlert}
+        </div>
+      )}
       <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:20}}>
         <div>
           <h1 style={{fontSize:20, fontWeight:700, margin:0, color:'#111'}}>Tus matches</h1>

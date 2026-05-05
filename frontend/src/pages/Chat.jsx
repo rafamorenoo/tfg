@@ -29,7 +29,9 @@ export default function Chat() {
   const user = JSON.parse(localStorage.getItem('user') || '{"name":"Anónimo","email":"","id":1}')
 
   useEffect(() => {
-    axios.get(`${API}/users`).then(res => setUsers(res.data.filter(u => u.id !== user.id)))
+    axios.get(`${API}/likes/${user.id}/matches`).then(res => setUsers(res.data)).catch(() => {
+      axios.get(`${API}/users`).then(res => setUsers(res.data.filter(u => u.id !== user.id)))
+    })
     const client = new Client({
       brokerURL: `${API_WS}/ws/websocket`,
       onConnect: () => {
