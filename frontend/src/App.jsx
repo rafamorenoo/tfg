@@ -5,6 +5,7 @@ import Matches from './pages/Matches'
 import Login from './pages/Login'
 import Chat from './pages/Chat'
 import Profile from './pages/Profile'
+import UserProfile from './pages/UserProfile'
 
 function Avatar({ name, size=32 }) {
   const url = `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name || 'U')}&backgroundColor=4f46e5&textColor=ffffff&fontSize=40`
@@ -106,6 +107,7 @@ export default function App() {
           <Route path="/matches" element={<Matches/>}/>
           <Route path="/chat" element={<Chat/>}/>
           <Route path="/profile" element={<Profile/>}/>
+        <Route path="/user/:id" element={<UserProfile/>}/>
         </Routes>
       </div>
     </BrowserRouter>

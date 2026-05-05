@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { getUsers } from '../services/api'
 
 function Avatar({ name, size=40 }) {
@@ -7,6 +8,7 @@ function Avatar({ name, size=40 }) {
 }
 
 export default function Users() {
+  const navigate = useNavigate()
   const [users, setUsers] = useState([])
   const [search, setSearch] = useState('')
 
@@ -33,7 +35,7 @@ export default function Users() {
 
       <div style={{display:'grid', gap:12}}>
         {filtered.map(u => (
-          <div key={u.id} style={{background:'white', border:'1px solid #e5e7eb', borderRadius:16,
+          <div key={u.id} onClick={() => navigate(`/user/${u.id}`)} style={{cursor:'pointer', background:'white', border:'1px solid #e5e7eb', borderRadius:16,
             padding:20, display:'flex', alignItems:'flex-start', gap:16,
             boxShadow:'0 1px 2px rgba(0,0,0,0.04)', transition:'box-shadow 0.2s'}}
             onMouseOver={e => e.currentTarget.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'}
