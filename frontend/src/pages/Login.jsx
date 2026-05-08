@@ -63,7 +63,7 @@ export default function Login() {
           </form>
           <p style={{textAlign:'center', marginTop:20, fontSize:13, color:'#6b7280'}}>
             ¿No tienes cuenta?{' '}
-            <Link to="/" style={{color:'#4f46e5', fontWeight:500, textDecoration:'none'}}>Regístrate gratis</Link>
+            <Link to="/register" style={{color:'#4f46e5', fontWeight:500, textDecoration:'none'}}>Regístrate gratis</Link>
           </p>
         </div>
       </div>

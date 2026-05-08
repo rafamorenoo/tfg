@@ -102,8 +102,8 @@ export default function App() {
       <Nav/>
       <div style={{minHeight:'calc(100vh - 60px)', background:'#f9fafb'}}>
         <Routes>
-          <Route path="/landing" element={<Landing/>}/>
-        <Route path="/" element={<Register/>}/>
+          <Route path="/" element={<Landing/>}/>
+        <Route path="/register" element={<Register/>}/>
           <Route path="/login" element={<Login/>}/>
           <Route path="/users" element={<Users/>}/>
           <Route path="/matches" element={<Matches/>}/>

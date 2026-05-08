@@ -45,7 +45,7 @@ export default function Landing() {
             Enseña lo que sabes, aprende lo que quieres.
           </p>
           <div style={{display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap'}}>
-            <Link to="/" style={{
+            <Link to="/register" style={{
               padding:'14px 32px', background:'white', color:'#4f46e5',
               borderRadius:12, textDecoration:'none', fontWeight:700, fontSize:16,
               boxShadow:'0 4px 20px rgba(0,0,0,0.2)'
@@ -141,7 +141,7 @@ export default function Landing() {
           <p style={{color:'rgba(255,255,255,0.85)', fontSize:16, margin:'0 0 32px'}}>
             Únete gratis y encuentra tu primer match en minutos
           </p>
-          <Link to="/" style={{
+          <Link to="/register" style={{
             display:'inline-block', padding:'16px 40px', background:'white',
             color:'#4f46e5', borderRadius:12, textDecoration:'none',
             fontWeight:700, fontSize:17, boxShadow:'0 4px 20px rgba(0,0,0,0.2)'
