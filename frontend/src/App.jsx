@@ -5,6 +5,7 @@ import Matches from './pages/Matches'
 import Login from './pages/Login'
 import Chat from './pages/Chat'
 import Profile from './pages/Profile'
+import Landing from './pages/Landing'
 import UserProfile from './pages/UserProfile'
 
 function Avatar({ name, size=32 }) {
@@ -101,7 +102,8 @@ export default function App() {
       <Nav/>
       <div style={{minHeight:'calc(100vh - 60px)', background:'#f9fafb'}}>
         <Routes>
-          <Route path="/" element={<Register/>}/>
+          <Route path="/landing" element={<Landing/>}/>
+        <Route path="/" element={<Register/>}/>
           <Route path="/login" element={<Login/>}/>
           <Route path="/users" element={<Users/>}/>
           <Route path="/matches" element={<Matches/>}/>
