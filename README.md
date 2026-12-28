@@ -69,7 +69,6 @@ Interfaz web de SkillSwap con datos de demostración. Las imágenes se han gener
 |---|---|
 | ![Contactos con match mutuo](docs/screenshots/09-mensajes.png) | ![Chat general en tiempo real](docs/screenshots/10-chat-general.png) |
 
-Para regenerar las capturas contra el backend real, consulta las instrucciones al inicio de [`docs/capturas.mjs`](docs/capturas.mjs). Hace falta una base de datos vacía.
 
 ## Tecnologías
 
