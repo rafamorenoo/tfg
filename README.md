@@ -7,6 +7,7 @@ El proyecto se desarrolla como Trabajo de Fin de Grado (TFG).
 ## Índice
 
 - [Características](#características)
+- [Capturas](#capturas)
 - [Tecnologías](#tecnologías)
 - [Arquitectura](#arquitectura)
 - [Requisitos previos](#requisitos-previos)
@@ -33,6 +34,42 @@ El proyecto se desarrolla como Trabajo de Fin de Grado (TFG).
 - **Likes y matches:** posibilidad de indicar interés en otros perfiles y detectar intereses mutuos.
 - **Mensajería:** envío y consulta de conversaciones entre usuarios.
 - **Chat en tiempo real:** comunicación mediante WebSocket y STOMP.
+
+## Capturas
+
+Interfaz web de SkillSwap con datos de demostración. Las imágenes se han generado con el frontend del proyecto y una API simulada que reproduce la lógica del backend, con la puntuación alternativa (sin Groq).
+
+### Página de inicio
+
+![Página de inicio](docs/screenshots/01-inicio.png)
+
+### Acceso
+
+| Registro | Inicio de sesión |
+|---|---|
+| ![Registro](docs/screenshots/02-registro.png) | ![Inicio de sesión](docs/screenshots/03-login.png) |
+
+### Matching
+
+| Sugerencia de compatibilidad | Aviso de match mutuo |
+|---|---|
+| ![Sugerencia de compatibilidad](docs/screenshots/04-matches.png) | ![Aviso de match mutuo](docs/screenshots/05-match-mutuo.png) |
+
+### Perfiles y comunidad
+
+| Edición del perfil y habilidades | Comunidad |
+|---|---|
+| ![Edición del perfil y habilidades](docs/screenshots/06-mi-perfil.png) | ![Comunidad](docs/screenshots/07-comunidad.png) |
+
+![Perfil de otro usuario](docs/screenshots/08-perfil-usuario.png)
+
+### Mensajería
+
+| Contactos con match mutuo | Chat general en tiempo real |
+|---|---|
+| ![Contactos con match mutuo](docs/screenshots/09-mensajes.png) | ![Chat general en tiempo real](docs/screenshots/10-chat-general.png) |
+
+Para regenerar las capturas contra el backend real, consulta las instrucciones al inicio de [`docs/capturas.mjs`](docs/capturas.mjs). Hace falta una base de datos vacía.
 
 ## Tecnologías
 
@@ -89,7 +126,9 @@ tfg-main/
 ├── docs/
 │   ├── executive_summary_en.md
 │   ├── plan_sostenibilidad.md
-│   └── postman_collection.json
+│   ├── postman_collection.json
+│   ├── capturas.mjs
+│   └── screenshots/
 ├── frontend/
 │   ├── src/
 │   │   ├── assets/
@@ -366,6 +405,8 @@ En la carpeta `docs/` se incluye documentación complementaria:
 - `executive_summary_en.md`: resumen ejecutivo del proyecto en inglés.
 - `plan_sostenibilidad.md`: plan de sostenibilidad del centro de procesamiento de datos.
 - `postman_collection.json`: colección de peticiones para probar la API.
+- `screenshots/`: capturas de la aplicación.
+- `capturas.mjs`: script que genera las capturas.
 
 ## Estado y consideraciones
 
